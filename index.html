@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, My Love Shruti! ❤️</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="animation-container"></div>
+
+    <div class="card-container">
+        <div class="birthday-card">
+            
+            <h1 class="heading-animate">Happy Birthday, Shruti! 🎉</h1>
+
+            <div class="message-box">
+                <p>I feel grateful every single day for having someone as genuine and caring as you in my life.</p>
+                <p>Your presence makes everything feel softer, calmer, and so much better.</p>
+                <p>I hope this day brings you endless reasons to smile and moments you’ll always remember.</p>
+                <p>You deserve all the happiness, love, and success the world has to offer.</p>
+                <p>Thank you for making my life brighter just by being in it.</p>
+                <p>Wishing you a beautiful day and an even more beautiful year ahead.</p>
+                <p class="signature">Happy Birthday once again — enjoy every moment!</p>
+            </div>
+
+            <p class="from-name">- With love, **Swastik**</p>
+            
+        </div>
+        
+        <div class="initial-message">
+            <p>Click anywhere to open a special message...</p>
+        </div>
+
+    </div>
+
+    <div class="cake-container" id="cakeContainer">
+        
+        <div class="cake-header">
+            <h2 class="tap-hint">Cut the Cake Beautiful! 👆</h2>
+        </div>
+
+        <div class="cake-box" id="cakeBox">
+            <div class="cake">
+                <div class="candle">
+                    <div class="flame" id="flame"></div>
+                </div>
+                <div class="icing"></div>
+                <div class="layer layer-1"></div>
+                <div class="layer layer-2"></div>
+                <div class="layer layer-3"></div>
+            </div>
+        </div>
+        
+        <p id="cakeMessage" class="hidden-message">Happy Birthday, Shruti! Have an amazing day ahead! 🥰</p>
+    </div>
+
+    <script>
+        const initialMessage = document.querySelector('.initial-message');
+        const card = document.querySelector('.birthday-card');
+        const container = document.querySelector('.card-container');
+        const animationContainer = document.querySelector('.animation-container');
+        
+        // Cake Logic elements
+        const flame = document.getElementById('flame');
+        const cakeBox = document.getElementById('cakeBox');
+        const cakeMessage = document.getElementById('cakeMessage');
+        const tapHint = document.querySelector('.tap-hint');
+
+        // Logic for first click reveal
+        container.addEventListener('click', () => {
+            if(card.style.opacity === '1') return;
+            initialMessage.style.opacity = '0';
+            initialMessage.style.transform = 'translateY(-100px)';
+
+            setTimeout(() => {
+                initialMessage.style.display = 'none';
+                card.style.opacity = '1';
+                card.style.transform = 'scale(1)';
+                
+                // Show the cake after the card is revealed
+                document.getElementById('cakeContainer').style.opacity = '1'; 
+            }, 500);
+        });
+
+        // Logic for Cake Tap
+        cakeBox.addEventListener('click', () => {
+            if(flame.style.opacity === '0') return; // Do nothing if already bujha hua
+
+            flame.style.opacity = '0';
+            tapHint.textContent = 'Wish Made! Enjoy! ✨';
+            
+            setTimeout(() => {
+                cakeMessage.classList.remove('hidden-message');
+                cakeMessage.style.opacity = '1';
+                cakeBox.style.transform = 'scale(1.05)'; 
+            }, 500);
+        });
+
+        // Falling Particles (Hearts/Stars)
+        function createParticle() {
+            const particle = document.createElement('span');
+            particle.classList.add(Math.random() > 0.5 ? 'heart' : 'star');
+            particle.style.left = Math.random() * 100 + 'vw';
+            particle.style.fontSize = Math.random() * 20 + 10 + 'px'; 
+            particle.style.animationDuration = Math.random() * 5 + 5 + 's';
+            animationContainer.appendChild(particle);
+            setTimeout(() => {
+                particle.remove();
+            }, 10000); 
+        }
+        setInterval(createParticle, 300);
+    </script>
+</body>
+</html>
